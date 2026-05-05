@@ -1,0 +1,30 @@
+schema: spec-driven
+
+context: |
+  Project: LTI (Talent Tracking System / ATS).
+  Product goal: End-to-end recruiting workflow (job creation/publishing, candidate intake, screening, interviews, hiring, analytics).
+  Core constraints:
+  - Multi-tenant by organization from the first useful release.
+  - Web application stack.
+  - UI internationalization in Spanish and English.
+  - Keep traceability between product requirements, technical specs, and implementation tasks.
+  Tech stack:
+  - Frontend: React
+  - Backend: Node.js + Express + TypeScript
+  - Data: Prisma + PostgreSQL
+  - Local infra: Docker Compose
+  Existing documentation:
+  - Source baseline is in docs/.
+  - OpenSpec baseline is in openspec/specs/.
+
+rules:
+  proposal:
+    - Reference impacted OpenSpec specs under openspec/specs/.
+    - Explicitly separate in-scope and out-of-scope items.
+    - Call out multi-tenant and i18n impact when relevant.
+  design:
+    - Keep data model and API behavior aligned with ATS domain terms.
+    - Include integration boundaries for external providers when applicable.
+  tasks:
+    - Break work into small, testable increments.
+    - Include validation steps for backend, frontend, and documentation updates.

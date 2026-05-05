@@ -25,5 +25,8 @@ yarn-error.log*
 .idea
 .vscode
 
+# Local uploads (manual candidate CVs)
+backend/uploads
+
 # .env
 

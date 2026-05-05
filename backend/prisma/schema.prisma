@@ -1,9 +1,6 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -14,7 +11,68 @@ datasource db {
 }
 
 model User {
-  id    Int     @id @default(autoincrement())
-  email String  @unique
+  id    Int    @id @default(autoincrement())
+  email String @unique
   name  String?
+
+  memberships Membership[]
+}
+
+model Organization {
+  id        Int      @id @default(autoincrement())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberships     Membership[]
+  candidateLinks  OrganizationCandidateLink[]
+}
+
+model Membership {
+  id             Int    @id @default(autoincrement())
+  userId         Int
+  organizationId Int
+  role           String @default("recruiter")
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@map("memberships")
+}
+
+model Candidate {
+  id                 Int      @id @default(autoincrement())
+  email              String   @unique
+  firstName          String   @map("first_name")
+  lastName           String   @map("last_name")
+  phone              String?
+  address            String?
+  educationSummary   String?  @map("education_summary")
+  experienceSummary  String?  @map("experience_summary")
+  source             String   @default("recruiter_added")
+  cvOriginalFilename String?  @map("cv_original_filename")
+  cvMimeType         String?  @map("cv_mime_type")
+  cvStoredPath       String?  @map("cv_stored_path")
+  cvSizeBytes        Int?     @map("cv_size_bytes")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  organizationLinks OrganizationCandidateLink[]
+
+  @@map("candidates")
+}
+
+model OrganizationCandidateLink {
+  id             Int      @id @default(autoincrement())
+  organizationId Int      @map("organization_id")
+  candidateId    Int      @map("candidate_id")
+  createdAt      DateTime @default(now())
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  candidate    Candidate    @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, candidateId])
+  @@map("organization_candidate_links")
 }

@@ -2,8 +2,10 @@ import React from 'react';
 import { render, screen } from '@testing-library/react';
 import App from '../App';
 
-test('renders learn react link', () => {
-  render(<App />);
-  const linkElement = screen.getByText(/learn react/i);
-  expect(linkElement).toBeInTheDocument();
+describe('App', () => {
+  it('renders recruiter home link', () => {
+    render(<App />);
+    expect(screen.getAllByRole('link', { name: /LTI Recruiter/i }).length).toBeGreaterThanOrEqual(1);
+    expect(screen.getAllByRole('link', { name: /Add candidate/i }).length).toBeGreaterThanOrEqual(1);
+  });
 });
